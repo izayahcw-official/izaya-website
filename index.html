@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Izaya Hendrix Cormier Wener</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Optional Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #090f1c;
+      --card: #111827;
+      --accent: #f7a623;
+      --accent-soft: rgba(247, 166, 35, 0.15);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --error: #f97373;
+      --success: #4ade80;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #111827 0, #050816 40%, #020617 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(5, 8, 22, 0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.8);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 0.75rem;
+      background: linear-gradient(135deg, #f7a623, #facc15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #111827;
+      font-size: 0.9rem;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.4rem;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.18s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none; /* could add mobile menu later */
+      }
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 4rem 0 3rem;
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.1));
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero-heading {
+      font-size: clamp(2.2rem, 3vw + 1.6rem, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-heading span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 34rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.7rem 1.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111827;
+      box-shadow: 0 15px 30px rgba(15, 23, 42, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 32px rgba(15, 23, 42, 0.6);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(148, 163, 184, 0.6);
+      color: var(--muted);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.8);
+      border-color: rgba(31, 41, 55, 0.9);
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .hero-tagline-card {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 1.25rem;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 1.5rem 1.4rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .hero-tagline-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+    }
+
+    /* STATS */
+
+    .stats-section {
+      padding: 2rem 0 3rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      padding: 1.3rem 1.2rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-value {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* SECTION GENERIC */
+
+    section {
+      scroll-margin-top: 70px;
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 34rem;
+    }
+
+    /* PROJECTS */
+
+    .projects-section {
+      padding: 2rem 0 3rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-pill {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(31, 41, 55, 0.8);
+      color: var(--muted);
+      cursor: default;
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 650px) {
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      padding: 1.1rem 1.1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      min-height: 160px;
+    }
+
+    .card-labels {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      font-size: 0.7rem;
+    }
+
+    .chip {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .chip-blue {
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+    }
+
+    .chip-green {
+      background: rgba(22, 163, 74, 0.2);
+      color: #6ee7b7;
+    }
+
+    .chip-gold {
+      background: rgba(247, 166, 35, 0.18);
+      color: #facc15;
+    }
+
+    .chip-purple {
+      background: rgba(167, 139, 250, 0.18);
+      color: #c4b5fd;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .card-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* NEWS */
+
+    .news-section {
+      padding: 2rem 0 3rem;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 650px) {
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .news-card-date {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    /* MEDIA */
+
+    .media-section {
+      padding: 2rem 0 3rem;
+    }
+
+    .media-placeholder {
+      border-radius: 1rem;
+      border: 1px dashed rgba(55, 65, 81, 0.9);
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.8);
+      font-size: 0.9rem;
+    }
+
+    /* FORMS (JOIN + CONTACT) */
+
+    .join-section,
+    .contact-section {
+      padding: 2rem 0 3rem;
+    }
+
+    .join-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+      gap: 1.8rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .join-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    @media (max-width: 900px) {
+      .option-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .option-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-card {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 0.9rem;
+      border: 1px solid var(--border);
+      padding: 0.9rem 0.95rem;
+      font-size: 0.82rem;
+    }
+
+    .option-title {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .option-text {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    form {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      padding: 1.4rem 1.3rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 0.85rem;
+    }
+
+    @media (max-width: 650px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 0.85rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+      color: var(--muted);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border-radius: 0.6rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.98);
+      color: var(--text);
+      padding: 0.55rem 0.7rem;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(247, 166, 35, 0.4);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 0.7rem;
+    }
+
+    .form-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+      min-height: 1.1rem;
+    }
+
+    .form-status.error {
+      color: var(--error);
+    }
+
+    .form-status.success {
+      color: var(--success);
+    }
+
+    /* FOOTER */
+
+    .footer {
+      border-top: 1px solid rgba(15, 23, 42, 0.9);
+      background: rgba(3, 7, 18, 0.95);
+      padding: 1.5rem 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    @media (max-width: 650px) {
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand">
+        <div class="brand-logo">IW</div>
+        <div class="brand-text">
+          <span class="brand-name">Izaya Hendrix</span>
+          <span class="brand-sub">Cormier Wener</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#news">News</a>
+        <a href="#media">Media</a>
+        <a href="#join">Join</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="container hero-inner">
+      <div>
+        <div class="hero-pill">Leading the Future</div>
+        <h1 class="hero-heading">
+          Izaya Hendrix<br><span>Cormier Wener</span>
+        </h1>
+        <div class="hero-subtitle">Lawyer Without a Law Degree</div>
+        <p class="hero-text">
+          Youth activist, author, lawyer without a law degree, and founder of the IHCW Foundation. Creator of Team Wenes and Vote16 Canada. Leading a new generation of young people toward justice, empowerment, and hope.
+        </p>
+        <div class="hero-actions">
+          <a href="#join" class="btn btn-primary">Join the Movement</a>
+          <a href="#contact" class="btn btn-outline">Donate or Partner</a>
+          <a href="#about" class="btn btn-ghost">Learn More</a>
+        </div>
+      </div>
+
+      <div class="hero-tagline-card">
+        <div class="hero-tagline-title">Published Author and Movement Builder</div>
+        <p>
+          In June 2025 Izaya published his first book, "IZAYA. Let Me Tell You Who I Am. Volume One", and launched the IHCW Foundation and Vote16 Canada to build youth powered change across the country.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Funds Raised</div>
+          <div class="stat-value">$100K+</div>
+          <div class="stat-caption">Through Team Wenes and IHCW initiatives.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">People Reached</div>
+          <div class="stat-value">1,000+</div>
+          <div class="stat-caption">Students, families, and community members.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Projects</div>
+          <div class="stat-value">5+</div>
+          <div class="stat-caption">Fundraising, advocacy, and leadership programs.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Years of Experience</div>
+          <div class="stat-value">8+</div>
+          <div class="stat-caption">Leading campaigns and building youth movements.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">About Izaya</h2>
+        <p class="section-subtitle">
+          Izaya Hendrix Cormier Wener is a youth activist, published author, lawyer without a law degree, philanthropist, and national movement builder. His work empowers young people, strengthens communities, and raises critical funds for cancer research.
+        </p>
+      </div>
+
+      <div class="card" style="margin-bottom:1.7rem;">
+        <h3 style="font-size:0.95rem; font-weight:600; margin-bottom:0.4rem;">The Journey</h3>
+        <p class="card-text">
+          Izaya began fundraising for cancer research at a young age through Team Wenes, created after his grandmother Susan Wener’s cancer diagnosis. In August 2017 Team Wenes declared Izaya as CEO of the initiative, giving him a leadership role in ideas, campaigns, and youth engagement. Over the years he has developed meaningful fundraising programs, helped raise more than one hundred thousand dollars for cancer research, and inspired young people across Canada to take real action.
+        </p>
+        <p class="card-text" style="margin-top:0.6rem;">
+          In 2024 Izaya began writing his first book titled "IZAYA. Let Me Tell You Who I Am. Volume One". The book was officially published in June 2025 and marked his debut as a published author, sharing his reflections on identity, truth, youth empowerment, and the importance of leading with courage.
+        </p>
+        <p class="card-text" style="margin-top:0.6rem;">
+          In 2025 Izaya launched the IHCW Foundation and Vote16 Canada, bringing his initiatives together under a clear vision of youth powered leadership and civic engagement.
+        </p>
+      </div>
+
+      <!-- Key Achievements -->
+      <div class="section-header" style="margin-bottom:1rem;">
+        <h3 class="section-title" style="font-size:1.2rem;">Key Achievements</h3>
+        <p class="section-subtitle">Milestones in leadership and impact.</p>
+      </div>
+      <div class="stats-grid" style="margin-bottom:2rem;">
+        <div class="stat-card">
+          <div class="stat-value">$100,000+ Fundraising</div>
+          <div class="stat-caption">Leading major initiatives through Team Wenes.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Youth Activism Leader</div>
+          <div class="stat-caption">Driving national advocacy and campaigns.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Published Author</div>
+          <div class="stat-caption">Book published in June 2025.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Movement Builder</div>
+          <div class="stat-caption">Creating platforms for youth leadership.</div>
+        </div>
+      </div>
+
+      <!-- Core Values -->
+      <div class="section-header" style="margin-bottom:1rem;">
+        <h3 class="section-title" style="font-size:1.2rem;">Core Values</h3>
+      </div>
+      <div class="project-grid">
+        <div class="card">
+          <div class="card-title">Justice and Equality</div>
+          <p class="card-text">Fighting for fairness and equal opportunity for every person.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Youth Empowerment</div>
+          <p class="card-text">Believing in the strength and leadership of young people.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Innovation</div>
+          <p class="card-text">Imagining new solutions and creative ideas for complex problems.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Community</div>
+          <p class="card-text">Building strong, caring, and connected networks.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Integrity</div>
+          <p class="card-text">Leading with honesty, responsibility, and truth.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Hope</div>
+          <p class="card-text">Choosing optimism and believing in the possibility of a brighter future.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="projects-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Projects and Initiatives</h2>
+        <p class="section-subtitle">
+          Driving meaningful change through innovative programs and community led campaigns.
+        </p>
+      </div>
+
+      <div class="pill-row">
+        <div class="filter-pill active">All</div>
+        <div class="filter-pill">Foundation</div>
+        <div class="filter-pill">Activism</div>
+        <div class="filter-pill">Education</div>
+        <div class="filter-pill">Media</div>
+        <div class="filter-pill">Fundraising</div>
+        <div class="filter-pill">Advocacy</div>
+      </div>
+
+      <div class="project-grid">
+        <div class="card">
+          <div class="card-labels">
+            <span class="chip chip-blue">foundation</span>
+            <span class="chip chip-green">active</span>
+          </div>
+          <div class="card-title">IHCW Foundation</div>
+          <p class="card-text">
+            Youth powered organization inspiring leadership and community change.
+          </p>
+          <div class="card-meta">Started 2025</div>
+        </div>
+
+        <div class="card">
+          <div class="card-labels">
+            <span class="chip chip-gold">fundraising</span>
+            <span class="chip chip-blue">ongoing</span>
+          </div>
+          <div class="card-title">Team Wenes</div>
+          <p class="card-text">
+            Family initiative supporting cancer research with over one hundred thousand dollars raised.
+          </p>
+          <div class="card-meta">CEO since August 2017</div>
+        </div>
+
+        <div class="card">
+          <div class="card-labels">
+            <span class="chip chip-blue">advocacy</span>
+            <span class="chip chip-green">active</span>
+          </div>
+          <div class="card-title">Vote16 Canada</div>
+          <p class="card-text">
+            National campaign to lower the voting age to 16 and strengthen youth representation.
+          </p>
+          <div class="card-meta">Launched 2025</div>
+        </div>
+
+        <div class="card">
+          <div class="card-labels">
+            <span class="chip chip-blue">education</span>
+            <span class="chip chip-green">active</span>
+          </div>
+          <div class="card-title">School Ambassador Program</div>
+          <p class="card-text">
+            Empowering student leaders across Canada to lead fundraising and community projects.
+          </p>
+          <div class="card-meta">Nationwide</div>
+        </div>
+
+        <div class="card">
+          <div class="card-labels">
+            <span class="chip chip-gold">fundraising</span>
+            <span class="chip chip-blue">ongoing</span>
+          </div>
+          <div class="card-title">Cookies for Cancer</div>
+          <p class="card-text">
+            Seasonal cookie fundraiser that brings together youth and families to support research.
+          </p>
+          <div class="card-meta">Valentine and holiday campaigns</div>
+        </div>
+
+        <div class="card">
+          <div class="card-labels">
+            <span class="chip chip-purple">media</span>
+            <span class="chip chip-blue">upcoming</span>
+          </div>
+          <div class="card-title">The Future Film Project</div>
+          <p class="card-text">
+            Documentary on youth leadership, legacy, and the story of the IHCW Foundation.
+          </p>
+          <div class="card-meta">In development</div>
+        </div>
+      </div>
+
+      <div class="card" style="align-items:center; text-align:center;">
+        <div class="card-title" style="margin-bottom:0.3rem;">Want to Get Involved</div>
+        <p class="card-text" style="margin-bottom:0.8rem;">
+          Join us in making a difference. Whether through volunteering, partnering, or supporting our initiatives, there is a place for you.
+        </p>
+        <a href="#join" class="btn btn-primary">Learn How to Contribute</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" class="news-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">News and Updates</h2>
+        <p class="section-subtitle">
+          Stay informed on the latest campaigns, achievements, and media coverage.
+        </p>
+      </div>
+
+      <div class="news-grid">
+        <div class="card">
+          <div class="card-labels">
+            <span class="chip chip-gold">youth leadership</span>
+          </div>
+          <div class="card-title">School Ambassador Program Opens Nationwide</div>
+          <p class="card-text">
+            The School Ambassador Program launches nationally, empowering students across Canada to lead fundraising and community initiatives.
+          </p>
+          <div class="news-card-date">March 14, 2025</div>
+        </div>
+
+        <div class="card">
+          <div class="card-labels">
+            <span class="chip chip-gold">campaign update</span>
+          </div>
+          <div class="card-title">Team Wenes Reaches More Than One Hundred Thousand Dollars Raised</div>
+          <p class="card-text">
+            Team Wenes celebrates a major milestone, surpassing one hundred thousand dollars raised for cancer research and youth led campaigns.
+          </p>
+          <div class="news-card-date">February 28, 2025</div>
+        </div>
+
+        <div class="card">
+          <div class="card-labels">
+            <span class="chip chip-purple">national project</span>
+          </div>
+          <div class="card-title">Vote16 Canada Goes Public</div>
+          <p class="card-text">
+            Vote16 Canada launches as a national campaign calling for the voting age to be lowered to 16, promoting civic education and youth representation.
+          </p>
+          <div class="news-card-date">January 31, 2025</div>
+        </div>
+
+        <div class="card">
+          <div class="card-labels">
+            <span class="chip chip-blue">announcement</span>
+          </div>
+          <div class="card-title">IHCW Foundation Launches</div>
+          <p class="card-text">
+            The IHCW Foundation officially launches, bringing together all youth focused initiatives under one vision of leadership and impact.
+          </p>
+          <div class="news-card-date">January 14, 2025</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEDIA -->
+  <section id="media" class="media-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Media Library</h2>
+        <p class="section-subtitle">
+          Videos, photos, and materials documenting the journey.
+        </p>
+      </div>
+
+      <div class="media-placeholder">
+        Media items will appear here. This section can include campaign photos, event videos, interviews, speeches, and a press kit.
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join" class="join-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Join the Movement</h2>
+        <p class="section-subtitle">
+          Be part of a national network of young leaders creating positive change in communities across the country.
+        </p>
+      </div>
+
+      <div class="join-grid">
+        <div>
+          <h3 style="font-size:1rem; font-weight:600;">How Do You Want to Get Involved</h3>
+          <div class="option-grid">
+            <div class="option-card">
+              <div class="option-title">Youth Ambassador</div>
+              <div class="option-text">Lead initiatives in your school or community.</div>
+            </div>
+            <div class="option-card">
+              <div class="option-title">Campaign Team</div>
+              <div class="option-text">Join specific campaign efforts like Vote16 or Cookies for Cancer.</div>
+            </div>
+            <div class="option-card">
+              <div class="option-title">Event Volunteer</div>
+              <div class="option-text">Help organize and run events.</div>
+            </div>
+            <div class="option-card">
+              <div class="option-title">Donor Inquiry</div>
+              <div class="option-text">Learn about supporting financially.</div>
+            </div>
+            <div class="option-card">
+              <div class="option-title">Newsletter Only</div>
+              <div class="option-text">Stay updated via email.</div>
+            </div>
+            <div class="option-card">
+              <div class="option-title">General Interest</div>
+              <div class="option-text">Tell us how you would like to be involved.</div>
+            </div>
+          </div>
+        </div>
+
+        <form id="join-form">
+          <input type="hidden" name="formType" value="join">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="join-name">Full Name</label>
+              <input id="join-name" name="name" required>
+            </div>
+            <div class="form-group">
+              <label for="join-email">Email</label>
+              <input id="join-email" name="email" type="email" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="join-phone">Phone</label>
+              <input id="join-phone" name="phone">
+            </div>
+            <div class="form-group">
+              <label for="join-city">City or Region</label>
+              <input id="join-city" name="city">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="join-interest">Interest Type</label>
+            <select id="join-interest" name="interestType" required>
+              <option value="">Select how you would like to get involved</option>
+              <option value="Youth Ambassador">Youth Ambassador</option>
+              <option value="Campaign Team">Campaign Team</option>
+              <option value="Event Volunteer">Event Volunteer</option>
+              <option value="Donor Inquiry">Donor Inquiry</option>
+              <option value="Newsletter Only">Newsletter Only</option>
+              <option value="General Interest">General Interest</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="join-message">Tell Us More</label>
+            <textarea id="join-message" name="message" placeholder="Share your interests, skills, or questions."></textarea>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary">Join the Movement</button>
+            <div id="join-status" class="form-status"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="section-subtitle">
+          For media, partnerships, or youth involvement opportunities, reach out to the IHCW Foundation.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card">
+          <h3 class="card-title">Contact Information</h3>
+          <p class="card-text">
+            <strong>Email:</strong> info@ihcw.ca<br>
+            <strong>Phone:</strong> 613 917 4429<br>
+            <strong>Location:</strong> Serving communities across Canada
+          </p>
+          <p class="card-text" style="margin-top:0.6rem;">
+            Office Hours: Monday to Friday, 9:00 AM to 5:00 PM EST.
+          </p>
+          <div class="card" style="margin-top:0.8rem;">
+            <div class="card-title">Media and Press Inquiries</div>
+            <p class="card-text">
+              For media requests or interviews, please include the words MEDIA INQUIRY in your subject line. We respond to all media inquiries within 24 to 48 hours.
+            </p>
+          </div>
+        </div>
+
+        <form id="contact-form">
+          <input type="hidden" name="formType" value="contact">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-name">Name</label>
+              <input id="contact-name" name="name" required>
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Email</label>
+              <input id="contact-email" name="email" type="email" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-subject">Subject</label>
+            <input id="contact-subject" name="subject" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" required></textarea>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <div id="contact-status" class="form-status"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        © 2025 Izaya Hendrix Cormier Wener. All rights reserved.
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#news">News</a>
+        <a href="#join">Get Involved</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var targetId = this.getAttribute('href').slice(1);
+        var target = document.getElementById(targetId);
+        if (target) {
+          e.preventDefault();
+          window.scrollTo({
+            top: target.offsetTop - 70,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    async function handleFormSubmit(event, statusId) {
+      event.preventDefault();
+      var form = event.target;
+      var statusEl = document.getElementById(statusId);
+
+      var formData = new FormData(form);
+      var data = Object.fromEntries(formData.entries());
+
+      statusEl.textContent = 'Sending...';
+      statusEl.className = 'form-status';
+
+      try {
+        var response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        if (response.ok) {
+          statusEl.textContent = 'Thank you. Your message has been sent.';
+          statusEl.className = 'form-status success';
+          form.reset();
+        } else {
+          statusEl.textContent = 'Something went wrong. Please try again later.';
+          statusEl.className = 'form-status error';
+        }
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = 'Network error. Please try again.';
+        statusEl.className = 'form-status error';
+      }
+    }
+
+    document.getElementById('join-form')
+      .addEventListener('submit', function (e) { handleFormSubmit(e, 'join-status'); });
+
+    document.getElementById('contact-form')
+      .addEventListener('submit', function (e) { handleFormSubmit(e, 'contact-status'); });
+  </script>
+</body>
+</html>
